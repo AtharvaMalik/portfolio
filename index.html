@@ -277,4 +277,333 @@ footer{background:var(--deep);padding:0 0 40px}
   html:not(.fm) .hero-stick,html:not(.fm) .statement-stick,html:not(.fm) .feature-stick{position:relative;height:auto}
   html:not(.fm) .hero-stick{padding:calc(var(--nav-h) + clamp(48px,9svh,120px)) 0 clamp(72px,10svh,140px)}
   html:not(.fm) .hero-copy{position:relative;top:0;opacity:1;transform:none}
-  html:not(.fm) .hero-reels{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin:clamp(5
+  html:not(.fm) .hero-reels{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin:clamp(56px,9svh,120px) auto 0;width:max-content;max-width:100%}
+  html:not(.fm) .reel,html:not(.fm) .reel:nth-child(n){transform:none}
+  html:not(.fm) .statement-stick{padding:120px var(--gut)}
+  html:not(.fm) .statement .w{opacity:1}
+  html:not(.fm) .bleed,html:not(.fm) .feature-media{clip-path:none}
+  html:not(.fm) .feature-stick{height:100svh}
+  html:not(.fm) .feature-meta,html:not(.fm) .logo,html:not(.fm) .tile{opacity:1;transform:none}
+  html:not(.fm) .feature-media img{transform:none}
+  html:not(.fm) .pins figure{opacity:1;transform:none}
+  html:not(.fm) .scroll-hint{display:none}
+}
+/* ============ PHONE HERO: no pinned fan-out; a swipeable row of reels, middle one centred ============ */
+@media(max-width:620px){
+  html body .hero{height:auto}
+  html body .hero-stick{position:relative;height:auto;padding:calc(var(--nav-h) + 40px) 0 56px}
+  html body .hero-copy{position:relative;top:0;opacity:1;transform:none}
+  html body .hero .hero-reels{--rw:58vw;position:relative;left:auto;top:auto;transform:none;width:auto;max-width:none;
+    margin:44px 0 0;padding:0 calc((100vw - var(--rw)) / 2);gap:12px;justify-content:flex-start;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html body .hero .hero-reels::-webkit-scrollbar{display:none}
+  html body .hero .reel{flex:none;transform:none;scroll-snap-align:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.9)}
+  html body .hero .scroll-hint{display:none}
+  .mute-btn{width:34px;height:34px;right:10px;bottom:10px}
+  .mute-btn svg{width:16px;height:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <b>Atharva Malik</b>
+  <nav>
+    <a href="#work" class="opt">Work</a>
+    <a href="#about" class="opt">About</a>
+    <a href="#contact" class="hire">Hire me</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="hero" data-pin aria-label="Introduction">
+  <div class="hero-stick">
+    <div class="hero-copy">
+      <span class="pill"><i class="dot"></i> Available for freelance</span>
+      <h1 class="mega"><span>Video editor.</span><span class="dim">Motion designer.</span></h1>
+      <p class="lead">I'm Atharva Malik, Senior Video Editor at YOSO Media. Short-form, motion graphics and visual effects for brands and creators.</p>
+      <div class="hero-cta">
+        <a class="btn btn-fill" href="#work">See the work</a>
+        <a class="btn btn-plain" href="mailto:atharvamalikedu@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-reels">
+      <div class="reel">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/loop-poster.webp" aria-label="Hero loop video"><source src="assets/loop.mp4?v=2" type="video/mp4"></video>
+        <button class="mute-btn" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      </div>
+      <div class="reel">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/final-poster.webp" aria-label="River and Rain motion poster"><source src="assets/final.mp4" type="video/mp4"></video>
+      </div>
+      <div class="reel">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/sample-poster.webp" aria-label="Character animation and masking video"><source src="assets/sample.mp4?v=2" type="video/mp4"></video>
+        <button class="mute-btn" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      </div>
+    </div>
+    <span class="scroll-hint">Scroll</span>
+  </div>
+</section>
+
+<!-- 2. STATEMENT -->
+<section class="statement" data-pin aria-label="Approach">
+  <div class="statement-stick">
+    <p id="statement">Work built to earn the first two seconds. And hold the rest.</p>
+  </div>
+</section>
+
+<!-- 3. BRAND FILM (light) -->
+<section class="brandfilm light" aria-labelledby="bf-title">
+  <div class="wrap">
+    <span class="eyebrow">Motion design · 3one4 Capital</span>
+    <h2 class="huge" id="bf-title">Four seconds.<br>One brand.</h2>
+    <p class="lead">An intro animation built to open every 3one4 Capital film: quick, clean and unmistakably theirs.</p>
+  </div>
+  <div class="bleed" data-in>
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/3one4-intro-poster.webp?v=2" aria-label="3one4 Capital intro animation"><source src="assets/3one4-intro.mp4?v=2" type="video/mp4"></video>
+    <button class="mute-btn" type="button" aria-pressed="false" aria-label="Unmute video"><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="mute-label">Tap for sound</span></button>
+  </div>
+</section>
+
+<!-- 4. TRUST -->
+<section class="trust" id="worked-for" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="trust-copy">
+      <p class="trust-num silver" aria-hidden="true">8</p>
+      <h2 class="big" id="trust-title">brands and teams that have trusted the cut.</h2>
+    </div>
+    <div class="logos" data-in>
+      <div class="logo" style="--i:0"><img src="logos/bsc.jpg" alt=""><span>Bombay Shaving Company</span></div>
+      <div class="logo" style="--i:1"><img src="logos/flipkart.png" alt=""><span>Flipkart</span></div>
+      <div class="logo" style="--i:2"><img src="logos/lightspeed.png" alt=""><span>Lightspeed</span></div>
+      <div class="logo" style="--i:3"><img src="logos/Jeh Aerospace.png" alt=""><span>JEH Aerospace</span></div>
+      <div class="logo" style="--i:4"><img src="logos/3one4.jpg" alt=""><span>3one4 Capital</span></div>
+      <div class="logo" style="--i:5"><img src="logos/The Product folks.jpg" alt=""><span>The Product Folks</span></div>
+      <div class="logo" style="--i:6"><img src="logos/rukum.jpg" alt=""><span>Rukam Capital</span></div>
+      <div class="logo" style="--i:7"><img src="logos/inside CVC.jpg" alt=""><span>Inside CVC by U-path</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEATURED -->
+<section class="feature" data-pin aria-labelledby="feat-title">
+  <div class="feature-stick">
+    <button class="feature-media" data-yt="cIlrqqSMSmQ" aria-label="Play featured film: EliteCove — Must watch intro">
+      <img src="https://img.youtube.com/vi/cIlrqqSMSmQ/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/cIlrqqSMSmQ/hqdefault.jpg'" alt="">
+    </button>
+    <div class="feature-meta">
+      <span class="eyebrow" style="color:#d2d2d7">Featured film</span>
+      <h2 class="huge" id="feat-title">EliteCove — Must watch intro</h2>
+      <div class="row">
+        <button class="glass-play" data-yt="cIlrqqSMSmQ" aria-label="Play featured film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play film</button>
+        <span>VSL · Premiere Pro</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WORK -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Selected work</span>
+      <h2 class="huge" id="work-title">Long, short, and everything in between.</h2>
+    </div>
+    <div class="bento" id="bento">
+      <button class="tile t-hero" data-in data-yt="YEQoJp3ewDQ" data-start="14">
+        <img loading="lazy" src="https://img.youtube.com/vi/YEQoJp3ewDQ/maxresdefault.jpg" alt="">
+        <span class="glass-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play</span>
+        <span class="tile-meta"><span class="tile-k">Product film · After Effects</span><span class="tile-t">Apple-inspired SaaS product demo</span>
+        <span class="tile-d">A product film built on restraint — clean type, precise easing, and camera moves that let the interface speak.</span></span>
+      </button>
+      <!-- order is tuned so the 4-column grid packs with no gaps: [S S F/F] [F S S/F] [S S F/design].
+           Every pair of rows needs a 16:9 film in it, or the shorts in that row collapse. -->
+      <button class="tile t-short" data-in data-yt="qM-QLFDEgDs"><img loading="lazy" src="https://img.youtube.com/vi/qM-QLFDEgDs/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Complex motion graphics showcase</span></span></button>
+      <button class="tile t-short" data-in data-yt="5ZKO1kn1yrs"><img loading="lazy" src="https://img.youtube.com/vi/5ZKO1kn1yrs/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">3one4 Capital: LIC distribution strategy</span></span></button>
+      <button class="tile t-film" data-in data-yt="2oT1MoNIXlk"><img loading="lazy" src="https://img.youtube.com/vi/2oT1MoNIXlk/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Event reel · Premiere Pro</span><span class="tile-t">The Product Unconference audience reel</span><span class="tile-d">A fast-moving highlight reel capturing the energy of a global product community gathering.</span></span></button>
+      <button class="tile t-film" data-in data-yt="pwjM8FiDQxw"><img loading="lazy" src="https://img.youtube.com/vi/pwjM8FiDQxw/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Brand film · Premiere Pro</span><span class="tile-t">Nivia x FIFA — Flipkart Seller Hub</span><span class="tile-d">A polished brand story built around premium visuals and pace.</span></span></button>
+      <button class="tile t-film" data-in data-yt="de8_OqUhts8"><img loading="lazy" src="https://img.youtube.com/vi/de8_OqUhts8/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Podcast · Premiere Pro</span><span class="tile-t">Bombay Shaving Company: growth story</span><span class="tile-d">A founder conversation shaped into a story-led edit about scale and the road to IPO.</span></span></button>
+      <button class="tile t-short" data-in data-yt="EgmUjLgJIUk"><img loading="lazy" src="https://img.youtube.com/vi/EgmUjLgJIUk/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Character animation and masking</span></span></button>
+      <button class="tile t-short" data-in data-yt="hV7hLNCZw94"><img loading="lazy" src="https://img.youtube.com/vi/hV7hLNCZw94/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Advanced motion graphics and VFX</span></span></button>
+      <button class="tile t-film" data-in data-yt="gxh6vVBsUqo"><img loading="lazy" src="https://img.youtube.com/vi/gxh6vVBsUqo/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">VSL · Premiere Pro</span><span class="tile-t">EliteCove Buyer’s Agency VSL</span><span class="tile-d">A conversion-focused sales film that builds trust fast with a clear, cinematic rhythm.</span></span></button>
+      <button class="tile t-short" data-in data-yt="LglCUJnEmm8"><img loading="lazy" src="https://img.youtube.com/vi/LglCUJnEmm8/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Motion graphics masterclass</span></span></button>
+      <button class="tile t-short" data-in data-yt="tLWIPl2n9kA"><img loading="lazy" src="https://img.youtube.com/vi/tLWIPl2n9kA/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Nvidia is teaching cars to think like humans</span></span></button>
+      <button class="tile t-film" data-in data-yt="ZeFsCipQziM"><img loading="lazy" src="https://img.youtube.com/vi/ZeFsCipQziM/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Interview · Premiere Pro</span><span class="tile-t">Rukam Capital: founder funding truths</span><span class="tile-d">A sharp VC conversation on fundraising and what founders need to hear.</span></span></button>
+      <a class="tile t-film t-design" data-in href="#design"><span class="tile-meta"><span class="tile-k">Also</span><span class="tile-t">Thumbnails &amp; design →</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DESIGN -->
+<section class="design" id="design" aria-labelledby="design-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Design</span>
+      <h2 class="huge" id="design-title">The frames that earn the click.</h2>
+    </div>
+  </div>
+  <div class="wrap"><div class="pins" id="pins" aria-label="Thumbnail and social design work"></div></div>
+</section>
+
+<!-- 8. ABOUT (light) -->
+<section class="about light" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2 class="huge" id="about-title">The person doing the cutting.</h2>
+    </div>
+    <div>
+      <div class="bio">
+        <p>Senior Video Editor at YOSO Media Pvt. Ltd., making content built to stop the scroll — short-form video, motion graphics, visual effects and social campaigns.</p>
+        <p>Viral vertical, brand campaign or cinematic edit, the aim doesn't change: creativity in service of the story, and work that stays with people after the last frame.</p>
+      </div>
+      <div class="groups">
+        <div class="group"><div class="group-h">Details</div><dl>
+          <div class="r"><dt>Role</dt><dd>Senior Video Editor</dd></div>
+          <div class="r"><dt>Studio</dt><dd>YOSO Media</dd></div>
+          <div class="r"><dt>Based in</dt><dd>India</dd></div>
+          <div class="r"><dt>Status</dt><dd class="ok">Available</dd></div>
+        </dl></div>
+        <div class="group"><div class="group-h">Craft</div><dl>
+          <div class="r"><dt>Edit</dt><dd>Premiere Pro</dd></div>
+          <div class="r"><dt>Motion &amp; VFX</dt><dd>After Effects</dd></div>
+          <div class="r"><dt>Design</dt><dd>Photoshop</dd></div>
+          <div class="r"><dt>Also builds</dt><dd>Next.js · Express · Python</dd></div>
+        </dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 class="mega" id="contact-title">Got a cut that needs <span class="dim">a hand?</span></h2>
+    <p class="lead">Tell me the deadline and the deliverable. I'll tell you honestly whether I'm the right editor for it.</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="mailto:atharvamalikedu@gmail.com">Start a project</a>
+      <a class="btn btn-plain" href="https://www.linkedin.com/in/atharva-malik28/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <span>© 2026 Atharva Malik</span>
+    <span class="rt">
+      <a href="mailto:atharvamalikedu@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/atharva-malik28/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/atharvamalik28" target="_blank" rel="noopener">X</a>
+      <a href="https://github.com/AtharvaMalik" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+  <div class="video-shell" role="dialog" aria-modal="true" aria-label="Video player">
+    <button class="video-close" id="videoClose" aria-label="Close video">✕</button>
+    <iframe id="videoFrame" title="Embedded video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('fm');
+
+  /* Statement: wrap each word so it can light up */
+  var st=document.getElementById('statement');
+  st.innerHTML=st.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');
+  var words=[].slice.call(st.querySelectorAll('.w'));
+
+  /* Design: masonry of thumbnails at their natural shapes; each reveals as it scrolls in */
+  var pins=document.getElementById('pins');
+  for(var n=1;n<=14;n++){
+    var id=String(n).padStart(2,'0'),f=document.createElement('figure');
+    f.setAttribute('data-in','');
+    f.innerHTML='<img loading="lazy" src="assets/design/img-'+id+'.webp" alt="Thumbnail and social design '+id+'">';
+    pins.appendChild(f);
+  }
+
+  /* Scroll engine: every [data-pin] / [data-in] element gets --p from 0 to 1.
+     data-pin: progress through a tall section whose child is sticky.
+     data-in:  progress as the element rises into view. */
+  var pinned=[].slice.call(document.querySelectorAll('[data-pin]'));
+  var ins=[].slice.call(document.querySelectorAll('[data-in]'));
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function frame(){
+    ticking=false;
+    var vh=innerHeight;
+    pinned.forEach(function(el){
+      var r=el.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,r.height-vh));
+      el.style.setProperty('--p',p.toFixed(4));
+      if(el.classList.contains('statement')){
+        var n=words.length;
+        words.forEach(function(w,i){w.style.opacity=Math.max(.14,clamp(p*1.25*n-i)).toFixed(3);});
+      }
+    });
+    ins.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      el.style.setProperty('--p',clamp((vh-r.top)/(vh*.85)).toFixed(4));
+    });
+  }
+  var ticking=false;
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame);}}
+  if(reduce){
+    ins.forEach(function(el){el.style.setProperty('--p',1);});
+  }else{
+    addEventListener('scroll',onScroll,{passive:true});
+    addEventListener('resize',onScroll);
+    frame();
+  }
+
+  /* Mute toggles: muted by default; unmuting restarts that video and mutes the others */
+  /* nudge visitors to unmute the 3one4 intro as soon as its button rises into view; retracts after 6s, on click, or when scrolled away */
+  (function(){var btn=document.querySelector('.bleed .mute-btn');if(!btn)return;
+    var shown=0,on=false,was=false,t;
+    function off(){btn.classList.remove('hint');on=false;clearTimeout(t);}
+    btn.addEventListener('click',off);
+    function check(){var r=btn.getBoundingClientRect(),vis=r.top>=0&&r.bottom<=innerHeight*.94;
+      if(vis&&!was&&shown<2&&btn.getAttribute('aria-pressed')!=='true'){shown++;on=true;btn.classList.add('hint');clearTimeout(t);t=setTimeout(off,6000);}
+      else if(!vis&&on)off();
+      was=vis;}
+    addEventListener('scroll',check,{passive:true});
+    addEventListener('resize',check);check();})();
+  /* phone hero: start the reel row on the middle reel */
+  if(matchMedia('(max-width:620px)').matches){var hr=document.querySelector('.hero-reels'),mid=hr&&hr.children[1];if(mid)hr.scrollLeft=mid.offsetLeft-(hr.clientWidth-mid.offsetWidth)/2;}
+  var muteBtns=[].slice.call(document.querySelectorAll('.mute-btn'));
+  function setMuted(btn,m){var v=btn.parentNode.querySelector('video');v.muted=m;
+    btn.setAttribute('aria-pressed',String(!m));btn.setAttribute('aria-label',m?'Unmute video':'Mute video');}
+  muteBtns.forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var v=btn.parentNode.querySelector('video'),unmute=v.muted;
+      if(unmute){muteBtns.forEach(function(o){if(o!==btn)setMuted(o,true);});v.currentTime=0;v.play().catch(function(){});}
+      setMuted(btn,!unmute);
+    });
+  });
+
+  /* YouTube modal */
+  var modal=document.getElementById('videoModal'),frameEl=document.getElementById('videoFrame'),closeBtn=document.getElementById('videoClose');
+  function openVideo(el){
+    var src='https://www.youtube.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    if(el.dataset.start)src+='&start='+el.dataset.start;
+    frameEl.src=src;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  }
+  function closeVideo(){frameEl.src='';modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-yt]');if(!b)return;e.preventDefault();openVideo(b);});
+  closeBtn.addEventListener('click',closeVideo);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeVideo();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeVideo();});
+
+  /* Shorts thumbnails: maxres can be missing — fall back */
+  [].forEach.call(document.querySelectorAll('.tile img,.feature-media img'),function(img){
+    img.addEventListener('error',function(){if(img.src.indexOf('maxresdefault')>-1)img.src=img.src.replace('maxresdefault','hqdefault');});
+  });
+})();
+</script>
+</body>
+</html>
+//
