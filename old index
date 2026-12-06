@@ -240,6 +240,7 @@ h1 .dim{color:var(--label-2)}
 .motion-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:transparent}
 .motion-wide{grid-column:1/-1}
 .motion-wide .motion-frame{aspect-ratio:16/9}
+.motion-wide .mute-btn{top:14px;bottom:auto}
 .mute-btn{
   position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;padding:0;
   display:grid;place-items:center;border-radius:999px;cursor:pointer;color:#fff;
@@ -470,8 +471,8 @@ footer{margin-top:clamp(56px,8vw,88px);padding-top:26px;padding-bottom:40px}
       </article>
       <article class="motion-card motion-wide">
         <div class="motion-frame">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/3one4-intro-poster.webp" aria-label="3one4 Capital intro animation">
-            <source src="assets/3one4-intro.mp4" type="video/mp4">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/3one4-intro-poster.webp?v=2" aria-label="3one4 Capital intro animation">
+            <source src="assets/3one4-intro.mp4?v=2" type="video/mp4">
           </video>
           <button class="mute-btn" type="button" aria-pressed="false" aria-label="Unmute video">
             <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>
