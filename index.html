@@ -53,7 +53,7 @@ if (/[?&]motion=1/.test(location.search))
   --label:#F5F5F7;
   --label-2:#86868B;
   --hairline:rgba(142,142,147,.22);
-  --tint:#0A84FF;
+  --tint:#007AFF;
   --ok:#30D158;
   --silver:linear-gradient(180deg,#F5F5F7 0%,#A1A1A6 100%);  /* neutral, like Apple's titanium type */
 
@@ -70,10 +70,10 @@ if (/[?&]motion=1/.test(location.search))
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{margin:0;background:var(--deep);color:var(--label);font-family:var(--sans);font-size:17px;line-height:1.47;
   letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:var(--tint);text-decoration:none}
+a{color:var(--tint);text-decoration:none;cursor:pointer}
 img,video{display:block;max-width:100%}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(0,122,255,.6);outline-offset:3px;border-radius:8px}
 .wrap{max-width:calc(var(--content) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 @supports (corner-shape:squircle){*{corner-shape:squircle}.pill,.btn,.mute-btn,.glass-play,.video-close,.dot{corner-shape:round}}
 
@@ -92,7 +92,38 @@ button{font:inherit;color:inherit}
   padding:0 var(--inset);background:rgba(22,22,23,.72);
   -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
   border-bottom:.5px solid rgba(255,255,255,.08)}
-.nav b{font-size:15px;font-weight:600;letter-spacing:-.012em}
+.nav-profile{position:relative}
+.profile-trigger{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border:1px solid transparent;
+  border-radius:999px;background:transparent;color:var(--label);cursor:pointer;transition:background .2s}
+.profile-trigger[aria-expanded="true"]{background:rgba(255,255,255,.1)}
+.profile-trigger img{width:36px;height:36px;flex:none;object-fit:cover;border-radius:12px}
+.profile-trigger:hover img{animation:profileShake .55s cubic-bezier(.37,0,.63,1)}
+@keyframes profileShake{
+  14%{transform:rotate(-5deg) scale(.96)}
+  34%{transform:rotate(4deg) scale(1.05)}
+  55%{transform:rotate(-2deg) scale(.985)}
+  76%{transform:rotate(1deg) scale(1.006)}
+  100%{transform:rotate(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.profile-trigger:hover img{animation:none}}
+.profile-trigger strong{font-size:15px;font-weight:600;letter-spacing:-.012em;white-space:nowrap}
+.profile-chevron{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .25s var(--ease)}
+.profile-trigger[aria-expanded="true"] .profile-chevron{transform:rotate(180deg)}
+.profile-card{position:absolute;top:calc(100% + 12px);left:0;width:min(320px,calc(100vw - 32px));padding:20px;
+  border:1px solid rgba(255,255,255,.16);border-radius:24px;background:rgba(25,25,27,.96);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.profile-card[hidden]{display:none}
+.profile-card h2{margin:0 0 12px;font-size:16px;font-weight:600;letter-spacing:-.025em}
+.profile-link{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:14px;color:var(--label);transition:background .2s}
+.profile-link:hover{background:rgba(255,255,255,.08)}
+.profile-link-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.09);
+  font-size:14px;font-weight:600;color:var(--label)}
+.profile-link-copy{min-width:0;display:grid;line-height:1.35}
+.profile-link-copy strong{font-size:14px;font-weight:600}
+.profile-link-copy span{font-size:13px;color:var(--label-2)}
+.profile-link-arrow{margin-left:auto;color:var(--label-2);font-size:20px;line-height:1}
+.profile-divider{height:1px;margin:10px 0;background:var(--hairline)}
 .nav nav{margin-left:auto;display:flex;gap:4px;align-items:center}
 .nav nav a{color:#c7c7cc;font-size:14px;font-weight:500;padding:7px 12px;border-radius:10px;transition:color .2s}
 .nav nav a:hover{color:#fff}
@@ -104,6 +135,7 @@ button{font:inherit;color:inherit}
 .btn-fill{background:var(--tint);color:#fff}.btn-fill:hover{opacity:.86}
 .btn-plain{background:rgba(255,255,255,.08);color:var(--label);border-color:rgba(255,255,255,.14)}
 .btn-plain:hover{background:rgba(255,255,255,.14)}
+.btn-arrow{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 11px;border-radius:999px;font-size:13px;font-weight:500;
   color:#c7c7cc;background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.12)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(48,209,88,.2)}
@@ -112,7 +144,7 @@ button{font:inherit;color:inherit}
 .mute-btn{position:absolute;right:12px;bottom:12px;z-index:2;width:40px;height:40px;padding:0;display:grid;place-items:center;
   border-radius:999px;cursor:pointer;color:#fff;background:rgba(28,28,30,.55);border:.5px solid rgba(229,229,234,.28);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:background .25s,transform .25s var(--ease)}
-.mute-btn:hover{background:rgba(10,132,255,.9);transform:scale(1.05)}
+.mute-btn:hover{background:rgba(0,122,255,.9);transform:scale(1.05)}
 .mute-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mute-btn svg path:first-child{fill:currentColor}
 .mute-btn .i-on,.mute-btn[aria-pressed="true"] .i-off{display:none}
@@ -125,14 +157,16 @@ button{font:inherit;color:inherit}
 /* ============ 1. HERO — pinned; reels rise and fan out as you scroll (ideas 3, 4) ============ */
 .hero{position:relative;height:260vh;background:radial-gradient(120% 70% at 50% 0%,#24242a 0%,var(--deep) 60%)}
 .hero-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero-copy{position:absolute;left:0;right:0;top:calc(var(--nav-h) + clamp(40px,9svh,110px));display:flex;flex-direction:column;align-items:center;
+.hero-copy{position:absolute;left:0;right:0;top:calc(var(--nav-h) + clamp(32px,6svh,72px));display:flex;flex-direction:column;align-items:center;
   text-align:center;padding:0 var(--gut);
   opacity:clamp(0,1 - var(--p,0)*3.2,1);transform:translateY(calc(var(--p,0) * -28svh)) scale(calc(1 - var(--p,0)*.08))}
-.hero-copy h1{margin:22px 0 0}
+.hero-copy h1{margin:0}
 .hero-copy h1 span{display:block}
 .hero-copy .lead{max-width:40ch;margin-top:22px}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.hero-copy .pill{margin-top:22px}
 .hero-reels{
+  --drop:32svh;
   --rw:min(calc(80svh * 9 / 16),calc((100vw - 2*var(--inset) - 32px) / 3));
   position:absolute;left:50%;top:50%;display:flex;gap:16px;
   transform:translate(-50%,calc(-50% + (1 - var(--p,0)) * var(--drop,58svh))) scale(calc(.56 + .44 * var(--p,0)))}
@@ -270,7 +304,7 @@ button{font:inherit;color:inherit}
 .group dt{color:var(--ink-2)}
 .group dd{margin:0 0 0 auto;text-align:right;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .group dd.ok{color:#248A3D}
-.group dd a{color:#0066CC}
+.group dd a{color:var(--tint)}
 @media(max-width:900px){.about .wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.groups{grid-template-columns:1fr}}
 
@@ -295,6 +329,27 @@ footer{background:var(--deep);padding:0 0 40px}
 .video-shell iframe{width:100%;height:100%;border:0}
 .video-close{position:absolute;top:12px;right:12px;z-index:2;border:0;border-radius:999px;width:40px;height:40px;display:grid;place-items:center;background:rgba(28,28,30,.7);color:#fff;cursor:pointer}
 
+.custom-cursor{display:none;pointer-events:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .custom-cursor-active,.custom-cursor-active :not(textarea,input:not([type=checkbox],[type=radio],[type=range]),iframe){cursor:none!important}
+  .custom-cursor-active .custom-cursor{position:fixed;inset:0;z-index:200;display:block;overflow:visible}
+  .cursor-pixels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cursor-point{position:absolute;top:0;left:0;width:0;height:0;will-change:translate,rotate}
+  .cursor-point img{position:absolute;top:-3px;left:-4px;width:32px;height:32px;max-width:none;transform-origin:4px 3px;
+    visibility:hidden;transition:scale .3s var(--ease)}
+  .custom-cursor.is-visible[data-state="normal"] .cursor-point img[data-state="normal"],
+  .custom-cursor.is-visible[data-state="active"] .cursor-point img[data-state="active"]{visibility:visible}
+  .custom-cursor.is-pressed .cursor-point img{scale:.86}
+  .cursor-tail{position:absolute;top:0;left:0;width:8px;height:8px;display:grid;place-items:center;
+    border-radius:2px;background:var(--tint);color:var(--deep);opacity:0;scale:0;will-change:translate,rotate;
+    transition:width .5s var(--ease),height .5s var(--ease),border-radius .3s var(--ease),scale .35s var(--ease),opacity .15s linear}
+  .cursor-tail span{display:flex;align-items:center;gap:7px;white-space:nowrap;opacity:0;font-size:13px;font-weight:650;
+    transition:opacity .12s linear}
+  .cursor-tail svg{width:16px;height:16px;fill:currentColor}
+  .custom-cursor.has-tail .cursor-tail{width:72px;height:36px;border-radius:18px;opacity:1;scale:1}
+  .custom-cursor.has-tail .cursor-tail span{opacity:1;transition:opacity .2s linear .1s}
+}
+
 /* reduced motion: no pinning or scroll-linked transforms; everything shown at rest */
 /* add ?motion=1 to the URL to see the animations even when the OS asks for reduced motion */
 @media (prefers-reduced-motion:reduce){
@@ -302,7 +357,7 @@ footer{background:var(--deep);padding:0 0 40px}
   html:not(.fm) .hero-stick,html:not(.fm) .statement-stick,html:not(.fm) .feature-stick{position:relative;height:auto}
   html:not(.fm) .hero-stick{padding:calc(var(--nav-h) + clamp(48px,9svh,120px)) 0 clamp(72px,10svh,140px)}
   html:not(.fm) .hero-copy{position:relative;top:0;opacity:1;transform:none}
-  html:not(.fm) .hero-reels{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin:clamp(56px,9svh,120px) auto 0;width:max-content;max-width:100%}
+  html:not(.fm) .hero-reels{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin:clamp(32px,5svh,64px) auto 0;width:max-content;max-width:100%}
   html:not(.fm) .reel,html:not(.fm) .reel:nth-child(n){transform:none}
   html:not(.fm) .statement-stick{padding:120px var(--gut)}
   html:not(.fm) .statement .w{opacity:1}
@@ -319,7 +374,7 @@ footer{background:var(--deep);padding:0 0 40px}
   html body .hero-stick{position:relative;height:auto;padding:calc(var(--nav-h) + 40px) 0 56px}
   html body .hero-copy{position:relative;top:0;opacity:1;transform:none}
   html body .hero .hero-reels{--rw:58vw;position:relative;left:auto;top:auto;transform:none;width:auto;max-width:none;
-    margin:44px 0 0;padding:0 calc((100vw - var(--rw)) / 2);gap:12px;justify-content:flex-start;
+    margin:24px 0 0;padding:0 calc((100vw - var(--rw)) / 2);gap:12px;justify-content:flex-start;
     overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   html body .hero .hero-reels::-webkit-scrollbar{display:none}
   html body .hero .reel{flex:none;transform:none;scroll-snap-align:center;box-shadow:0 24px 60px -24px rgba(0,0,0,.9)}
@@ -332,7 +387,32 @@ footer{background:var(--deep);padding:0 0 40px}
 <body>
 
 <header class="nav">
-  <b>Atharva Malik</b>
+  <div class="nav-profile">
+    <button class="profile-trigger" id="profileTrigger" type="button" aria-expanded="false" aria-controls="profileCard">
+      <img src="assets/icon.png" alt="">
+      <strong>Atharva Malik</strong>
+      <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <section class="profile-card" id="profileCard" aria-label="Atharva Malik links" hidden>
+      <h2>Follow me</h2>
+      <a class="profile-link" href="https://www.linkedin.com/in/atharva-malik28/" target="_blank" rel="noopener">
+        <span class="profile-link-icon" aria-hidden="true">in</span>
+        <span class="profile-link-copy"><strong>LinkedIn</strong><span>Atharva Malik</span></span>
+        <span class="profile-link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="profile-link" href="https://x.com/atharvamalik28" target="_blank" rel="noopener">
+        <span class="profile-link-icon" aria-hidden="true">𝕏</span>
+        <span class="profile-link-copy"><strong>X (Twitter)</strong><span>@atharvamalik28</span></span>
+        <span class="profile-link-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="profile-divider"></div>
+      <a class="profile-link" href="#about">
+        <span class="profile-link-icon" aria-hidden="true">↗</span>
+        <span class="profile-link-copy"><strong>More information</strong><span>Clients and software</span></span>
+        <span class="profile-link-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+  </div>
   <nav>
     <a href="#work" class="opt">Work</a>
     <a href="#about" class="opt">About</a>
@@ -346,13 +426,13 @@ footer{background:var(--deep);padding:0 0 40px}
 <section class="hero" data-pin aria-label="Introduction">
   <div class="hero-stick">
     <div class="hero-copy">
-      <span class="pill"><i class="dot"></i> Available for freelance</span>
       <h1 class="mega"><span>Video editor.</span><span class="dim">Motion designer.</span></h1>
       <p class="lead">I'm Atharva Malik, Senior Video Editor at YOSO Media. Short-form, motion graphics and visual effects for brands and creators.</p>
       <div class="hero-cta">
-        <a class="btn btn-fill" href="#work">See the work</a>
-        <a class="btn btn-plain" href="mailto:atharvamalikedu@gmail.com">Get in touch</a>
+        <a class="btn btn-fill" href="#work">See the work<svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn-plain" href="mailto:atharvamalikedu@gmail.com">Get in touch<svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <span class="pill"><i class="dot"></i> Available for freelance</span>
     </div>
     <div class="hero-reels">
       <div class="reel">
@@ -442,7 +522,7 @@ footer{background:var(--deep);padding:0 0 40px}
         <span class="tile-meta"><span class="tile-k">Product film · After Effects</span><span class="tile-t" style="white-space: nowrap">Teneancy Application SaaS Video</span>
         <span class="tile-d">A product film built on restraint — clean type, precise easing, and camera moves that let the interface speak.</span></span>
       </button>
-      <a class="tile t-film t-design" data-in href="https://lnkd.in/p/geq2fHtu" target="_blank" rel="noopener" aria-label="Take me there — View LinkedIn post"><img loading="lazy" src="https://img.youtube.com/vi/FWzVR3J47jA/maxresdefault.jpg" alt="LinkedIn post preview"><span class="tile-meta"><span class="tile-k">LinkedIn post</span><span class="tile-t">Take me there ↗</span></span></a>
+      <a class="tile t-film t-design" data-in href="https://lnkd.in/p/geq2fHtu" target="_blank" rel="noopener" aria-label="THIS WAS (UN)CONFERENCE '25 — View LinkedIn post"><img loading="lazy" src="https://img.youtube.com/vi/FWzVR3J47jA/maxresdefault.jpg" alt="LinkedIn post preview"><span class="tile-meta"><span class="tile-k">LinkedIn post</span><span class="tile-t">This was (Un)Conference '25 ↗</span><span class="tile-d">A behind-the-scenes look at the ideas, energy, and people that made (UN)CONFERENCE '25 an unforgettable gathering.</span></span></a>
       <!-- order is tuned so the 4-column grid packs with no gaps: [S S F/F] [F S S/F] [S S F/design].
            Every pair of rows needs a 16:9 film in it, or the shorts in that row collapse. -->
       <button class="tile t-short" data-in data-yt="qM-QLFDEgDs"><img loading="lazy" src="https://img.youtube.com/vi/qM-QLFDEgDs/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Complex motion graphics showcase</span></span></button>
@@ -528,6 +608,15 @@ footer{background:var(--deep);padding:0 0 40px}
   </div>
 </footer>
 
+<div class="custom-cursor" id="customCursor" aria-hidden="true" data-state="normal">
+  <canvas class="cursor-pixels"></canvas>
+  <span class="cursor-point">
+    <img src="assets/cursor.svg" alt="" data-state="normal">
+    <img src="assets/cursor-link.svg" alt="" data-state="active">
+  </span>
+  <span class="cursor-tail"><span>Play<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+</div>
+
 <div class="video-modal" id="videoModal" aria-hidden="true">
   <div class="video-shell" role="dialog" aria-modal="true" aria-label="Video player">
     <button class="video-close" id="videoClose" aria-label="Close video">✕</button>
@@ -538,6 +627,151 @@ footer{background:var(--deep);padding:0 0 40px}
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('fm');
+
+  /* Mouse cursor: direction-aware pointer, pixel trail, and contextual play badge */
+  (function(){
+    if(reduce||!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)return;
+    var layer=document.getElementById('customCursor'),point=layer.querySelector('.cursor-point'),
+      tail=layer.querySelector('.cursor-tail'),canvas=layer.querySelector('.cursor-pixels'),ctx=canvas.getContext('2d');
+    if(!ctx)return;
+    var dpr=1,mx=0,my=0,frameX=0,frameY=0,vx=0,vy=0,angle=0,angularVelocity=0,
+      tailX=0,tailY=0,tailAngle=0,lastFrame=0,lastEvent=0,lastEventX=0,lastEventY=0,
+      carry=0,particles=[],raf=0,visible=false;
+    function resize(){
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.round(innerWidth*dpr);
+      canvas.height=Math.round(innerHeight*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function hide(){
+      visible=false;
+      layer.classList.remove('is-visible','is-pressed','has-tail');
+      particles.length=0;
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+    }
+    function usesNativeCursor(target){
+      return target.closest('textarea,input:not([type=checkbox],[type=radio],[type=range]),iframe');
+    }
+    function setTarget(target){
+      if(usesNativeCursor(target)){
+        hide();
+        return;
+      }
+      var interactive=target.closest('a,button:not(:disabled),label,select,[role=slider],input[type=checkbox],input[type=radio],input[type=range]');
+      var media=target.closest('[data-yt]');
+      layer.dataset.state=interactive?'active':'normal';
+      layer.classList.toggle('has-tail',!!media);
+    }
+    function addTrail(x1,y1,x2,y2,distance,speed,now){
+      if(speed<90||distance<1){carry=0;return;}
+      var dx=x2-x1,dy=y2-y1,step=12,at=step-carry;
+      while(at<=distance){
+        var progress=at/distance;
+        particles.push({
+          x:Math.round((x1+dx*progress)/6)*6,
+          y:Math.round((y1+dy*progress)/6)*6,
+          born:now,size:particles.length%2?4:6,
+          color:layer.dataset.state==='active'?'#007AFF':'#C9C9CF'
+        });
+        at+=step;
+      }
+      carry=(carry+distance)%step;
+      if(particles.length>140)particles.splice(0,particles.length-140);
+    }
+    function drawTrail(now){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      particles=particles.filter(function(p){return now-p.born<640;});
+      particles.forEach(function(p){
+        var progress=(now-p.born)/640,size=p.size*(1-.6*progress);
+        ctx.globalAlpha=.5*(1-progress)*(1-progress*.4);
+        ctx.fillStyle=p.color;
+        ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
+      });
+      ctx.globalAlpha=1;
+    }
+    function schedule(){if(!raf)raf=requestAnimationFrame(animate);}
+    function animate(now){
+      raf=0;
+      var dt=Math.min(.04,(now-lastFrame)/1000||.016);
+      lastFrame=now;
+      var blend=1-Math.exp(-dt*15);
+      vx+=((mx-frameX)/dt-vx)*blend;
+      vy+=((my-frameY)/dt-vy)*blend;
+      frameX=mx;frameY=my;
+      var speed=Math.hypot(vx,vy),targetAngle=speed>110?Math.atan2(vy,vx)+Math.PI*.75:0;
+      var stiffness=speed>110?210:90,steps=Math.ceil(dt/.006),stepDt=dt/steps;
+      for(var i=0;i<steps;i++){
+        var difference=((targetAngle-angle+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+        angularVelocity+=(difference*stiffness-angularVelocity*2*Math.sqrt(stiffness))*stepDt;
+        angle+=angularVelocity*stepDt;
+      }
+      point.style.setProperty('rotate',angle.toFixed(3)+'rad');
+      var tx=mx+22,ty=my+22;
+      if(layer.classList.contains('has-tail')&&tx+82>innerWidth-10)tx=mx-82;
+      if(layer.classList.contains('has-tail')&&ty+46>innerHeight-10)ty=my-46;
+      var tailBlend=1-Math.exp(-dt*17);
+      tailX+=(tx-tailX)*tailBlend;tailY+=(ty-tailY)*tailBlend;
+      var targetTailAngle=speed>110?Math.atan2(vy,vx)*180/Math.PI:0;
+      var tailDifference=((targetTailAngle-tailAngle+180)%360+360)%360-180;
+      tailAngle+=tailDifference*(1-Math.exp(-dt*11));
+      tail.style.setProperty('translate',tailX.toFixed(1)+'px '+tailY.toFixed(1)+'px');
+      tail.style.setProperty('rotate',tailAngle.toFixed(2)+'deg');
+      drawTrail(now);
+      var moving=speed>4||Math.abs(targetAngle-angle)>.01||Math.abs(angularVelocity)>.02||
+        Math.abs(tx-tailX)>.5||Math.abs(ty-tailY)>.5||particles.length>0;
+      if(visible&&moving)schedule();
+    }
+    function onMove(e){
+      if(e.pointerType!=='mouse'){hide();return;}
+      if(e.target instanceof Element&&usesNativeCursor(e.target)){hide();return;}
+      if(e.target instanceof Element)setTarget(e.target);
+      var now=performance.now(),dt=Math.max(.001,(now-lastEvent)/1000),distance=Math.hypot(e.clientX-lastEventX,e.clientY-lastEventY);
+      if(visible)addTrail(lastEventX,lastEventY,e.clientX,e.clientY,distance,distance/dt,now);
+      mx=e.clientX;my=e.clientY;
+      if(!visible){
+        visible=true;frameX=mx;frameY=my;tailX=mx+22;tailY=my+22;
+        layer.classList.add('is-visible');
+      }
+      point.style.setProperty('translate',mx+'px '+my+'px');
+      lastEvent=now;lastEventX=mx;lastEventY=my;
+      schedule();
+    }
+    document.documentElement.classList.add('custom-cursor-active');
+    resize();
+    addEventListener('resize',resize,{passive:true});
+    addEventListener('pointermove',onMove,{passive:true,capture:true});
+    document.addEventListener('pointerover',function(e){
+      if(e.pointerType==='mouse'&&e.target instanceof Element)setTarget(e.target);
+    },{passive:true,capture:true});
+    document.documentElement.addEventListener('pointerleave',hide);
+    addEventListener('blur',hide);
+    addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse'&&e.button===0)layer.classList.add('is-pressed');
+    },{passive:true,capture:true});
+    addEventListener('pointerup',function(){layer.classList.remove('is-pressed');},{passive:true,capture:true});
+  })();
+
+  /* Profile disclosure */
+  var profileTrigger=document.getElementById('profileTrigger'),profileCard=document.getElementById('profileCard');
+  function setProfileOpen(open){
+    profileTrigger.setAttribute('aria-expanded',String(open));
+    profileCard.hidden=!open;
+  }
+  profileTrigger.addEventListener('click',function(){
+    setProfileOpen(profileTrigger.getAttribute('aria-expanded')!=='true');
+  });
+  profileCard.addEventListener('click',function(e){
+    if(e.target.closest('a'))setProfileOpen(false);
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.nav-profile'))setProfileOpen(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&profileTrigger.getAttribute('aria-expanded')==='true'){
+      setProfileOpen(false);
+      profileTrigger.focus();
+    }
+  });
 
   /* Statement: wrap each word so it can light up */
   var st=document.getElementById('statement');
