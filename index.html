@@ -179,7 +179,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--label-2);
   letter-spacing:.08em;text-transform:uppercase;opacity:calc(1 - var(--p,0)*6)}
 @media(max-width:620px){.hero-reels{--rw:calc((100vw - 2*var(--gut) - 20px) / 3);gap:10px;--drop:16svh}}
-@media(max-aspect-ratio:1/1){.feature .feature-media img{object-position:71% 30%}}
 
 /* ============ 2. STATEMENT — one sentence, lit word by word (ideas 4, 6) ============ */
 .statement{height:240vh;background:var(--deep)}
@@ -214,39 +213,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ============ 4. TRUST — one giant number + the logos (ideas 2, 5, 6) ============ */
 .trust{background:var(--bg);padding:clamp(96px,16vh,180px) 0}
-.trust .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,96px);align-items:center}
+.trust .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,64px);align-items:center}
 .trust-num{font-size:clamp(180px,22vw,420px);font-weight:700;line-height:.8;letter-spacing:-.06em;margin:0}
-.trust-copy .big{margin-top:24px;max-width:14ch}
-.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px) clamp(12px,2vw,32px)}
+.trust-copy .big{margin-top:12px;max-width:14ch}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px) clamp(12px,1.6vw,24px)}
 .logo{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
   opacity:clamp(0,var(--p,0) * 2.6 - var(--i) * .2,1);
   transform:translateY(calc((1 - clamp(0,var(--p,0) * 2.6 - var(--i) * .2,1)) * 28px))}
-.logo img{width:clamp(72px,6vw,128px);height:clamp(72px,6vw,128px);object-fit:cover;
+.logo img{width:clamp(80px,6.5vw,128px);height:clamp(80px,6.5vw,128px);object-fit:cover;
   -webkit-mask:var(--squircle) center/100% 100% no-repeat;mask:var(--squircle) center/100% 100% no-repeat;transition:transform .4s var(--ease)}
 .logo:hover img{transform:translateY(-4px) scale(1.04)}
 .logo span{font-size:clamp(13px,.25vw + 10px,16px);font-weight:600;color:var(--label);line-height:1.3;text-wrap:balance;max-width:14ch}
-@media(max-width:900px){.trust .wrap{grid-template-columns:1fr;text-align:center}.trust-copy .big{margin:20px auto 0}}
-@media(max-width:520px){.logos{gap:22px 8px}.logo img{width:62px;height:62px}.logo span{font-size:12px}}
+@media(max-width:900px){.trust .wrap{grid-template-columns:1fr;gap:40px;text-align:center}.trust-copy .big{margin:12px auto 0}}
+@media(max-width:520px){.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.logo img{width:72px;height:72px}.logo span{font-size:13px}}
 
-/* ============ 5. FEATURED — pinned; frame grows from card to full screen (ideas 3, 4) ============ */
-.feature{height:220vh;background:var(--deep)}
-.feature-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.feature-media{position:absolute;inset:0;border:0;padding:0;margin:0;width:100%;cursor:pointer;background:#000;
-  --q:clamp(0,var(--p,0) * 1.7,1);
-  clip-path:inset(calc((1 - var(--q)) * 14svh) calc((1 - var(--q)) * var(--inset)) round calc((1 - var(--q)) * 40px))}
-.feature-media img{width:100%;height:100%;object-fit:cover;object-position:64% 30%;transform:scale(calc(1.12 - var(--q) * .12))}
-.feature-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%)}
-.feature-meta{position:absolute;left:var(--inset);right:var(--inset);bottom:clamp(32px,8svh,96px);z-index:2;pointer-events:none;
-  opacity:clamp(0,var(--p,0) * 2.6 - .9,1);transform:translateY(calc((1 - clamp(0,var(--p,0) * 2.6 - .9,1)) * 40px))}
-.feature-meta h2{margin:12px 0 0;max-width:14ch;color:#fff}
-.feature-meta .row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:24px}
-.feature-meta .row span{color:#d2d2d7;font-size:clamp(15px,.3vw + 12px,19px)}
-.feature-meta .glass-play{pointer-events:auto}
-
-/* ============ 6. WORK — bento: one hero tile, then mixed sizes (ideas 2, 6) ============ */
+/* ============ 5. WORK — bento: one hero tile, then mixed sizes (ideas 2, 6) ============ */
 .work{background:var(--bg);padding:clamp(96px,14vh,160px) 0}
-.sec-head{margin-bottom:clamp(36px,5vh,64px)}
-.sec-head .huge{margin-top:14px;max-width:16ch}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1vw,18px);grid-auto-flow:row dense}
 .tile{position:relative;overflow:hidden;border-radius:var(--r);background:#000;border:0;padding:0;margin:0;cursor:pointer;
   text-align:left;color:#fff;display:block;
@@ -274,12 +256,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:760px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .t-hero{grid-column:span 2;grid-row:span 1}
+  .t-film{grid-column:span 2}
+  .t-short{grid-column:span 1}
   .t-short{aspect-ratio:9/16}
   .t-hero .tile-d{display:none}
   .t-short .tile-t{font-size:14px}.t-short .tile-meta{padding:12px}
 }
 
-/* ============ 7. DESIGN — Pinterest-style masonry; every piece keeps its own shape ============ */
+/* ============ 6. DESIGN — Pinterest-style masonry; every piece keeps its own shape ============ */
 .design{background:var(--deep);padding:clamp(96px,14vh,160px) 0}
 .pins{columns:4;column-gap:clamp(10px,1vw,18px)}
 .pins figure{break-inside:avoid;margin:0 0 clamp(10px,1vw,18px);border-radius:var(--r);overflow:hidden;
@@ -290,7 +274,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:900px){.pins{columns:3}}
 @media(max-width:560px){.pins{columns:2}}
 
-/* ============ 8. ABOUT — light section, big statement left, details right (idea 1, 5) ============ */
+/* ============ 7. ABOUT — light section, big statement left, details right (idea 1, 5) ============ */
 .about{padding:clamp(96px,14vh,160px) 0}
 .about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,120px);align-items:start}
 .about h2{margin-top:14px}
@@ -308,7 +292,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:900px){.about .wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.groups{grid-template-columns:1fr}}
 
-/* ============ 9. CONTACT — glow (idea 5) ============ */
+/* ============ 8. CONTACT — glow (idea 5) ============ */
 .contact{position:relative;overflow:hidden;background:var(--deep);padding:clamp(120px,20vh,220px) 0;text-align:center}
 .contact::before{content:"";position:absolute;left:50%;top:50%;width:min(1400px,140vw);aspect-ratio:2/1;transform:translate(-50%,-50%);
   background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,.02) 60%,transparent);pointer-events:none}
@@ -329,6 +313,29 @@ footer{background:var(--deep);padding:0 0 40px}
 .video-shell iframe{width:100%;height:100%;border:0}
 .video-close{position:absolute;top:12px;right:12px;z-index:2;border:0;border-radius:999px;width:40px;height:40px;display:grid;place-items:center;background:rgba(28,28,30,.7);color:#fff;cursor:pointer}
 
+/* Delayed featured-film prompt */
+.film-prompt{position:fixed;z-index:110;right:clamp(12px,2.4vw,36px);bottom:clamp(12px,2.4vw,36px);
+  width:min(360px,calc(100vw - 24px));max-height:calc(100svh - 24px);
+  overflow:auto;border:1px solid rgba(255,255,255,.48);border-radius:26px;background:rgba(247,247,249,.9);color:#1c1c1e;
+  box-shadow:0 18px 52px rgba(0,0,0,.28);-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(16px) scale(.98);transition:opacity .28s var(--ease),transform .35s var(--ease),visibility .28s}
+.film-prompt.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.film-prompt-head{display:flex;align-items:center;gap:12px;padding:16px 16px 0}
+.film-prompt-icon{width:48px;height:48px;flex:none;object-fit:cover;border-radius:12px}
+.film-prompt-copy{min-width:0;flex:1;padding-right:26px}
+.film-prompt-tag{display:flex;align-items:center;gap:7px;color:#68686e;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.film-prompt-tag i{width:6px;height:6px;border-radius:50%;background:var(--tint)}
+.film-prompt-close{position:absolute;top:12px;right:12px;z-index:1;width:30px;height:30px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:rgba(60,60,67,.12);color:#28282b;font-size:20px;line-height:1}
+.film-prompt h2{margin:3px 0 0;color:#1c1c1e;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.film-prompt-project{margin:3px 0 0;color:#55555b;font-size:14px;line-height:1.3}
+.film-prompt-description{margin:12px 16px 14px;color:#4b4b50;font-size:14px;line-height:1.4}
+.film-prompt-play{width:calc(100% - 32px);min-height:42px;display:flex;align-items:center;justify-content:center;gap:9px;
+  margin:0 16px 16px;padding:9px 16px;border:0;border-radius:999px;background:var(--tint);color:#fff;font-size:14px;font-weight:600}
+.film-prompt-play svg{width:16px;height:16px;fill:currentColor}
+@media(prefers-reduced-motion:reduce){.film-prompt{transition:none}}
+
 .custom-cursor{display:none;pointer-events:none}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .custom-cursor-active,.custom-cursor-active :not(textarea,input:not([type=checkbox],[type=radio],[type=range]),iframe){cursor:none!important}
@@ -340,31 +347,21 @@ footer{background:var(--deep);padding:0 0 40px}
   .custom-cursor.is-visible[data-state="normal"] .cursor-point img[data-state="normal"],
   .custom-cursor.is-visible[data-state="active"] .cursor-point img[data-state="active"]{visibility:visible}
   .custom-cursor.is-pressed .cursor-point img{scale:.86}
-  .cursor-tail{position:absolute;top:0;left:0;width:8px;height:8px;display:grid;place-items:center;
-    border-radius:2px;background:var(--tint);color:var(--deep);opacity:0;scale:0;will-change:translate,rotate;
-    transition:width .5s var(--ease),height .5s var(--ease),border-radius .3s var(--ease),scale .35s var(--ease),opacity .15s linear}
-  .cursor-tail span{display:flex;align-items:center;gap:7px;white-space:nowrap;opacity:0;font-size:13px;font-weight:650;
-    transition:opacity .12s linear}
-  .cursor-tail svg{width:16px;height:16px;fill:currentColor}
-  .custom-cursor.has-tail .cursor-tail{width:72px;height:36px;border-radius:18px;opacity:1;scale:1}
-  .custom-cursor.has-tail .cursor-tail span{opacity:1;transition:opacity .2s linear .1s}
 }
 
 /* reduced motion: no pinning or scroll-linked transforms; everything shown at rest */
 /* add ?motion=1 to the URL to see the animations even when the OS asks for reduced motion */
 @media (prefers-reduced-motion:reduce){
-  html:not(.fm) .hero,html:not(.fm) .statement,html:not(.fm) .feature{height:auto}
-  html:not(.fm) .hero-stick,html:not(.fm) .statement-stick,html:not(.fm) .feature-stick{position:relative;height:auto}
+  html:not(.fm) .hero,html:not(.fm) .statement{height:auto}
+  html:not(.fm) .hero-stick,html:not(.fm) .statement-stick{position:relative;height:auto}
   html:not(.fm) .hero-stick{padding:calc(var(--nav-h) + clamp(48px,9svh,120px)) 0 clamp(72px,10svh,140px)}
   html:not(.fm) .hero-copy{position:relative;top:0;opacity:1;transform:none}
   html:not(.fm) .hero-reels{position:relative;left:auto;top:auto;transform:none;justify-content:center;margin:clamp(32px,5svh,64px) auto 0;width:max-content;max-width:100%}
   html:not(.fm) .reel,html:not(.fm) .reel:nth-child(n){transform:none}
   html:not(.fm) .statement-stick{padding:120px var(--gut)}
   html:not(.fm) .statement .w{opacity:1}
-  html:not(.fm) .bleed,html:not(.fm) .feature-media{clip-path:none}
-  html:not(.fm) .feature-stick{height:100svh}
-  html:not(.fm) .feature-meta,html:not(.fm) .logo,html:not(.fm) .tile{opacity:1;transform:none}
-  html:not(.fm) .feature-media img{transform:none}
+  html:not(.fm) .bleed{clip-path:none}
+  html:not(.fm) .logo,html:not(.fm) .tile{opacity:1;transform:none}
   html:not(.fm) .pins figure{opacity:1;transform:none}
   html:not(.fm) .scroll-hint{display:none}
 }
@@ -491,24 +488,7 @@ footer{background:var(--deep);padding:0 0 40px}
   </div>
 </section>
 
-<!-- 5. FEATURED -->
-<section class="feature" data-pin aria-labelledby="feat-title">
-  <div class="feature-stick">
-    <button class="feature-media" data-yt="cIlrqqSMSmQ" aria-label="Play featured film: EliteCove — Must watch intro">
-      <img src="https://img.youtube.com/vi/cIlrqqSMSmQ/maxresdefault.jpg" onerror="this.src='https://img.youtube.com/vi/cIlrqqSMSmQ/hqdefault.jpg'" alt="">
-    </button>
-    <div class="feature-meta">
-      <span class="eyebrow" style="color:#d2d2d7">Featured film</span>
-      <h2 class="huge" id="feat-title">EliteCove — Must watch intro</h2>
-      <div class="row">
-        <button class="glass-play" data-yt="cIlrqqSMSmQ" aria-label="Play featured film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Play film</button>
-        <span>VSL · Premiere Pro</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. WORK -->
+<!-- 5. WORK -->
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sec-head">
@@ -522,9 +502,12 @@ footer{background:var(--deep);padding:0 0 40px}
         <span class="tile-meta"><span class="tile-k">Product film · After Effects</span><span class="tile-t" style="white-space: nowrap">Teneancy Application SaaS Video</span>
         <span class="tile-d">A product film built on restraint — clean type, precise easing, and camera moves that let the interface speak.</span></span>
       </button>
+      <button class="tile t-film" data-in data-yt="cIlrqqSMSmQ">
+        <img loading="lazy" src="https://img.youtube.com/vi/cIlrqqSMSmQ/maxresdefault.jpg" alt="">
+        <span class="tile-meta"><span class="tile-k">Opener · Premiere Pro</span><span class="tile-t">EliteCove — Must watch intro</span></span>
+      </button>
       <a class="tile t-film t-design" data-in href="https://lnkd.in/p/geq2fHtu" target="_blank" rel="noopener" aria-label="THIS WAS (UN)CONFERENCE '25 — View LinkedIn post"><img loading="lazy" src="https://img.youtube.com/vi/FWzVR3J47jA/maxresdefault.jpg" alt="LinkedIn post preview"><span class="tile-meta"><span class="tile-k">LinkedIn post</span><span class="tile-t">This was (Un)Conference '25 ↗</span><span class="tile-d">A behind-the-scenes look at the ideas, energy, and people that made (UN)CONFERENCE '25 an unforgettable gathering.</span></span></a>
-      <!-- order is tuned so the 4-column grid packs with no gaps: [S S F/F] [F S S/F] [S S F/design].
-           Every pair of rows needs a 16:9 film in it, or the shorts in that row collapse. -->
+      <!-- Keep 16:9 films interspersed with shorts so the dense grid packs cleanly. -->
       <button class="tile t-short" data-in data-yt="qM-QLFDEgDs"><img loading="lazy" src="https://img.youtube.com/vi/qM-QLFDEgDs/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">Complex motion graphics showcase</span></span></button>
       <button class="tile t-short" data-in data-yt="5ZKO1kn1yrs"><img loading="lazy" src="https://img.youtube.com/vi/5ZKO1kn1yrs/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Short</span><span class="tile-t">3one4 Capital: LIC distribution strategy</span></span></button>
       <button class="tile t-film" data-in data-yt="2oT1MoNIXlk"><img loading="lazy" src="https://img.youtube.com/vi/2oT1MoNIXlk/maxresdefault.jpg" alt=""><span class="tile-meta"><span class="tile-k">Event reel · Premiere Pro</span><span class="tile-t">The Product Unconference audience reel</span><span class="tile-d">A fast-moving highlight reel capturing the energy of a global product community gathering.</span></span></button>
@@ -541,7 +524,7 @@ footer{background:var(--deep);padding:0 0 40px}
   </div>
 </section>
 
-<!-- 7. DESIGN -->
+<!-- 6. DESIGN -->
 <section class="design" id="design" aria-labelledby="design-title">
   <div class="wrap">
     <div class="sec-head">
@@ -552,7 +535,7 @@ footer{background:var(--deep);padding:0 0 40px}
   <div class="wrap"><div class="pins" id="pins" aria-label="Thumbnail and social design work"></div></div>
 </section>
 
-<!-- 8. ABOUT (light) -->
+<!-- 7. ABOUT (light) -->
 <section class="about light" id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div>
@@ -582,7 +565,7 @@ footer{background:var(--deep);padding:0 0 40px}
   </div>
 </section>
 
-<!-- 9. CONTACT -->
+<!-- 8. CONTACT -->
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <h2 class="mega" id="contact-title">Got a cut that needs <span class="dim">a hand?</span></h2>
@@ -608,13 +591,28 @@ footer{background:var(--deep);padding:0 0 40px}
   </div>
 </footer>
 
+<aside class="film-prompt" id="filmPrompt" aria-label="Featured video notification" aria-live="polite" aria-hidden="true">
+  <div class="film-prompt-head">
+    <img class="film-prompt-icon" src="https://img.youtube.com/vi/cIlrqqSMSmQ/maxresdefault.jpg" alt="">
+    <div class="film-prompt-copy">
+      <span class="film-prompt-tag"><i></i> Openers</span>
+      <h2 id="filmPromptTitle">Watch this one</h2>
+      <p class="film-prompt-project">EliteCove — Must watch intro</p>
+    </div>
+    <button class="film-prompt-close" id="filmPromptClose" type="button" aria-label="Dismiss video notification">×</button>
+  </div>
+  <p class="film-prompt-description" id="filmPromptDescription">This is just a clip. Open it to see the whole thing.</p>
+  <button class="film-prompt-play" id="filmPromptPlay" type="button" data-yt="cIlrqqSMSmQ" aria-label="Play EliteCove — Must watch intro">
+    Play video<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+</aside>
+
 <div class="custom-cursor" id="customCursor" aria-hidden="true" data-state="normal">
   <canvas class="cursor-pixels"></canvas>
   <span class="cursor-point">
     <img src="assets/cursor.svg" alt="" data-state="normal">
     <img src="assets/cursor-link.svg" alt="" data-state="active">
   </span>
-  <span class="cursor-tail"><span>Play<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
 </div>
 
 <div class="video-modal" id="videoModal" aria-hidden="true">
@@ -628,15 +626,14 @@ footer{background:var(--deep);padding:0 0 40px}
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('fm');
 
-  /* Mouse cursor: direction-aware pointer, pixel trail, and contextual play badge */
+  /* Mouse cursor: direction-aware pointer and pixel trail */
   (function(){
     if(reduce||!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)return;
     var layer=document.getElementById('customCursor'),point=layer.querySelector('.cursor-point'),
-      tail=layer.querySelector('.cursor-tail'),canvas=layer.querySelector('.cursor-pixels'),ctx=canvas.getContext('2d');
+      canvas=layer.querySelector('.cursor-pixels'),ctx=canvas.getContext('2d');
     if(!ctx)return;
     var dpr=1,mx=0,my=0,frameX=0,frameY=0,vx=0,vy=0,angle=0,angularVelocity=0,
-      tailX=0,tailY=0,tailAngle=0,lastFrame=0,lastEvent=0,lastEventX=0,lastEventY=0,
-      carry=0,particles=[],raf=0,visible=false;
+      lastFrame=0,lastEvent=0,lastEventX=0,lastEventY=0,carry=0,particles=[],raf=0,visible=false;
     function resize(){
       dpr=Math.min(window.devicePixelRatio||1,2);
       canvas.width=Math.round(innerWidth*dpr);
@@ -645,7 +642,7 @@ footer{background:var(--deep);padding:0 0 40px}
     }
     function hide(){
       visible=false;
-      layer.classList.remove('is-visible','is-pressed','has-tail');
+      layer.classList.remove('is-visible','is-pressed');
       particles.length=0;
       ctx.clearRect(0,0,innerWidth,innerHeight);
     }
@@ -658,9 +655,7 @@ footer{background:var(--deep);padding:0 0 40px}
         return;
       }
       var interactive=target.closest('a,button:not(:disabled),label,select,[role=slider],input[type=checkbox],input[type=radio],input[type=range]');
-      var media=target.closest('[data-yt]');
       layer.dataset.state=interactive?'active':'normal';
-      layer.classList.toggle('has-tail',!!media);
     }
     function addTrail(x1,y1,x2,y2,distance,speed,now){
       if(speed<90||distance<1){carry=0;return;}
@@ -706,19 +701,8 @@ footer{background:var(--deep);padding:0 0 40px}
         angle+=angularVelocity*stepDt;
       }
       point.style.setProperty('rotate',angle.toFixed(3)+'rad');
-      var tx=mx+22,ty=my+22;
-      if(layer.classList.contains('has-tail')&&tx+82>innerWidth-10)tx=mx-82;
-      if(layer.classList.contains('has-tail')&&ty+46>innerHeight-10)ty=my-46;
-      var tailBlend=1-Math.exp(-dt*17);
-      tailX+=(tx-tailX)*tailBlend;tailY+=(ty-tailY)*tailBlend;
-      var targetTailAngle=speed>110?Math.atan2(vy,vx)*180/Math.PI:0;
-      var tailDifference=((targetTailAngle-tailAngle+180)%360+360)%360-180;
-      tailAngle+=tailDifference*(1-Math.exp(-dt*11));
-      tail.style.setProperty('translate',tailX.toFixed(1)+'px '+tailY.toFixed(1)+'px');
-      tail.style.setProperty('rotate',tailAngle.toFixed(2)+'deg');
       drawTrail(now);
-      var moving=speed>4||Math.abs(targetAngle-angle)>.01||Math.abs(angularVelocity)>.02||
-        Math.abs(tx-tailX)>.5||Math.abs(ty-tailY)>.5||particles.length>0;
+      var moving=speed>4||Math.abs(targetAngle-angle)>.01||Math.abs(angularVelocity)>.02||particles.length>0;
       if(visible&&moving)schedule();
     }
     function onMove(e){
@@ -729,7 +713,7 @@ footer{background:var(--deep);padding:0 0 40px}
       if(visible)addTrail(lastEventX,lastEventY,e.clientX,e.clientY,distance,distance/dt,now);
       mx=e.clientX;my=e.clientY;
       if(!visible){
-        visible=true;frameX=mx;frameY=my;tailX=mx+22;tailY=my+22;
+        visible=true;frameX=mx;frameY=my;
         layer.classList.add('is-visible');
       }
       point.style.setProperty('translate',mx+'px '+my+'px');
@@ -845,6 +829,39 @@ footer{background:var(--deep);padding:0 0 40px}
     });
   });
 
+  /* Show the featured-film prompt after five seconds at the top of the page */
+  (function(){
+    var prompt=document.getElementById('filmPrompt'),close=document.getElementById('filmPromptClose'),
+      play=document.getElementById('filmPromptPlay'),timer=0,finished=false;
+    function dismiss(){
+      finished=true;
+      if(timer){clearTimeout(timer);timer=0;}
+      prompt.classList.remove('is-open');
+      prompt.setAttribute('aria-hidden','true');
+    }
+    function show(){
+      timer=0;
+      if(finished||scrollY>24)return;
+      finished=true;
+      prompt.setAttribute('aria-hidden','false');
+      prompt.classList.add('is-open');
+    }
+    function schedule(){
+      if(!finished&&!timer)timer=setTimeout(show,5000);
+    }
+    function checkPosition(){
+      if(scrollY<=24)schedule();
+      else if(timer){clearTimeout(timer);timer=0;}
+    }
+    close.addEventListener('click',dismiss);
+    play.addEventListener('click',dismiss);
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&prompt.classList.contains('is-open'))dismiss();
+    });
+    addEventListener('scroll',checkPosition,{passive:true});
+    schedule();
+  })();
+
   /* YouTube modal */
   var modal=document.getElementById('videoModal'),frameEl=document.getElementById('videoFrame'),closeBtn=document.getElementById('videoClose');
   function openVideo(el){
@@ -859,7 +876,7 @@ footer{background:var(--deep);padding:0 0 40px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeVideo();});
 
   /* Shorts thumbnails: maxres can be missing — fall back */
-  [].forEach.call(document.querySelectorAll('.tile img,.feature-media img'),function(img){
+  [].forEach.call(document.querySelectorAll('.tile img,.film-prompt img'),function(img){
     img.addEventListener('error',function(){if(img.src.indexOf('maxresdefault')>-1)img.src=img.src.replace('maxresdefault','hqdefault');});
   });
 })();
